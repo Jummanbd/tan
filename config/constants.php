@@ -5,6 +5,22 @@
  * Defines all application-wide constants
  */
 
+// Table names
+define('TABLE_USERS', 'users');
+define('TABLE_LOGIN_ATTEMPTS', 'login_attempts');
+define('TABLE_PASSWORD_RESET_TOKENS', 'password_reset_tokens');
+define('TABLE_ORDERS', 'orders');
+define('TABLE_CART_ITEMS', 'cart_items');
+define('TABLE_CATEGORIES', 'menu_categories');
+define('TABLE_MENU_ITEMS', 'menu_items');
+define('TABLE_PRODUCTS', 'products');
+define('TABLE_ORDER_ITEMS', 'order_items');
+define('TABLE_ADDRESSES', 'user_addresses');
+define('TABLE_DELIVERY_STAFF', 'delivery_staff');
+define('TABLE_DELIVERY_ZONES', 'delivery_zones');
+define('TABLE_DELIVERY_TRACKING', 'delivery_tracking');
+define('TABLE_ORDER_STATUS_HISTORY', 'order_status_history');
+
 // User roles
 define('ROLE_CUSTOMER', 'customer');
 define('ROLE_DELIVERY', 'delivery');
@@ -40,13 +56,7 @@ define('PAYMENT_CARD', 'credit_card');
 define('PAYMENT_UPI', 'upi');
 define('PAYMENT_WALLET', 'wallet');
 
-// Food types
-define('FOOD_VEG', 'veg');
-define('FOOD_NON_VEG', 'non_veg');
-define('FOOD_VEGAN', 'vegan');
-define('FOOD_EGG', 'egg');
 
-// Stock status
 define('STOCK_AVAILABLE', 'available');
 define('STOCK_LIMITED', 'limited');
 define('STOCK_OUT_OF_STOCK', 'out_of_stock');
@@ -76,13 +86,12 @@ define('NOTIFICATION_SYSTEM', 'system');
 
 // Log levels
 define('LOG_EMERGENCY', 'emergency');
-define('LOG_ALERT', 'alert');
 define('LOG_CRITICAL', 'critical');
 define('LOG_ERROR', 'error');
-define('LOG_WARNING', 'warning');
-define('LOG_NOTICE', 'notice');
-define('LOG_INFO', 'info');
-define('LOG_DEBUG', 'debug');
+define('APP_LOG_WARNING', 'warning');
+define('APP_LOG_NOTICE', 'notice');
+define('APP_LOG_INFO', 'info');
+define('APP_LOG_DEBUG', 'debug');
 
 // API response codes
 define('API_SUCCESS', 200);
@@ -123,12 +132,21 @@ define('CACHE_KEY_FEATURED', 'featured_items');
 define('CACHE_KEY_USER_PREFIX', 'user_');
 define('CACHE_KEY_ORDER_PREFIX', 'order_');
 
-// Session keys
+// Session keys - User (Customer)
 define('SESSION_USER_ID', 'user_id');
 define('SESSION_USER_NAME', 'user_name');
 define('SESSION_USER_EMAIL', 'user_email');
 define('SESSION_USER_PHONE', 'user_phone');
 define('SESSION_USER_ROLE', 'user_role');
+
+// Session keys - Admin (Completely separate from user sessions)
+define('SESSION_ADMIN_ID', 'admin_id');
+define('SESSION_ADMIN_NAME', 'admin_name');
+define('SESSION_ADMIN_EMAIL', 'admin_email');
+define('SESSION_ADMIN_ROLE', 'admin_role');
+define('SESSION_ADMIN_LOGGED_IN', 'admin_logged_in');
+define('SESSION_ADMIN_LOGIN_TIME', 'admin_login_time');
+
 define('SESSION_CART_ID', 'cart_id');
 define('SESSION_FLASH', 'flash');
 
@@ -174,7 +192,8 @@ define('DEFAULT_LANGUAGE', 'en');
 define('DEFAULT_TIMEZONE', 'Asia/Kolkata');
 
 // Business rules
-define('MIN_ORDER_AMOUNT', 100);
+// Note: MIN_ORDER_AMOUNT is defined below with proper value (200)
+// define('MIN_ORDER_AMOUNT', 100);
 define('MAX_ORDER_QUANTITY', 50);
 define('MAX_CART_ITEMS', 100);
 define('DELIVERY_MIN_AMOUNT', 200);
@@ -188,85 +207,33 @@ define('USERNAME_MAX_LENGTH', 50);
 define('NAME_MAX_LENGTH', 100);
 define('ADDRESS_MAX_LENGTH', 500);
 define('DESCRIPTION_MAX_LENGTH', 1000);
-define('OTP_LENGTH', 6);
-define('OTP_EXPIRY', TIME_MINUTE * 10);
 
-// Email templates
-define('EMAIL_REGISTER_SUBJECT', 'Welcome to ' . APP_NAME);
-define('EMAIL_ORDER_CONFIRMED_SUBJECT', 'Order Confirmed - #' . APP_NAME);
-define('EMAIL_ORDER_DELIVERED_SUBJECT', 'Order Delivered - #' . APP_NAME);
-define('EMAIL_PASSWORD_RESET_SUBJECT', 'Password Reset - ' . APP_NAME);
+// Application URLs
+define('BASE_URL', 'http://localhost/tanone');
+define('ASSETS_URL', BASE_URL . '/assets');
+define('UPLOADS_URL', BASE_URL . '/uploads');
+define('PATH_UPLOADS', dirname(__DIR__) . '/public/uploads');
 
-// SMS templates
-define('SMS_OTP_TEMPLATE', 'Your OTP for ' . APP_NAME . ' is {OTP}. Valid for 10 minutes.');
-define('SMS_ORDER_CONFIRMED', 'Your order #{ORDER_ID} has been confirmed. Estimated delivery: {TIME}');
-define('SMS_ORDER_DELIVERED', 'Your order #{ORDER_ID} has been delivered successfully. Enjoy your meal!');
+// Profile URL - New structure without /tanone prefix
+define('PROFILE_URL', 'http://localhost/tanone/profile');
 
-// API endpoints
-define('API_BASE', APP_URL . API_PREFIX);
-define('API_MENU', API_BASE . '/menu');
-define('API_ORDERS', API_BASE . '/orders');
-define('API_AUTH', API_BASE . '/auth');
-define('API_CART', API_BASE . '/cart');
-define('API_USERS', API_BASE . '/users');
-define('API_DELIVERY', API_BASE . '/delivery');
+// Google OAuth configuration
+define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '680924803313-k52el6hrser3p9vjfp84dsehrcb1nlii.apps.googleusercontent.com');
+define('GOOGLE_CLIENT_SECRET', getenv('GOOGLE_CLIENT_SECRET') ?: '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');
+define('GOOGLE_REDIRECT_URI', getenv('GOOGLE_REDIRECT_URI') ?: (BASE_URL . '/auth/google_callback'));
 
-// URLs
-define('URL_HOME', APP_URL . '/');
-define('URL_MENU', APP_URL . '/menu');
-define('URL_CART', APP_URL . '/cart');
-define('URL_LOGIN', APP_URL . '/login');
-define('URL_REGISTER', APP_URL . '/register');
-define('URL_PROFILE', APP_URL . '/profile');
-define('URL_ADMIN', APP_URL . '/admin');
-define('URL_DELIVERY', APP_URL . '/delivery');
-define('URL_LOGOUT', APP_URL . '/logout');
-
-// File paths
-define('PATH_PUBLIC', APP_PATH . '/public');
-define('PATH_UPLOADS', PATH_PUBLIC . '/uploads');
-define('PATH_IMAGES', PATH_PUBLIC . '/images');
-define('PATH_CSS', PATH_PUBLIC . '/css');
-define('PATH_JS', PATH_PUBLIC . '/js');
-define('PATH_LOGS', APP_PATH . '/storage/logs');
-define('PATH_CACHE', APP_PATH . '/storage/cache');
-define('PATH_SESSIONS', APP_PATH . '/storage/sessions');
-
-// Database tables
-define('TABLE_USERS', 'users');
-define('TABLE_ADDRESSES', 'user_addresses');
-define('TABLE_CATEGORIES', 'menu_categories');
-define('TABLE_MENU_ITEMS', 'menu_items');
-define('TABLE_ORDERS', 'orders');
-define('TABLE_ORDER_ITEMS', 'order_items');
-define('TABLE_CART_ITEMS', 'cart_items');
-define('TABLE_DELIVERY_STAFF', 'delivery_staff');
-define('TABLE_DELIVERY_ZONES', 'delivery_zones');
-define('TABLE_REVIEWS', 'reviews');
-define('TABLE_PAYMENTS', 'payments');
-define('TABLE_AUDIT_LOG', 'audit_log');
-define('TABLE_COUPONS', 'coupons');
-define('TABLE_NOTIFICATIONS', 'notifications');
+// Tax configuration
+define('TAX_TOTAL', 5); // 5% tax rate
+define('MIN_ORDER_AMOUNT', 200); // Minimum order amount
 
 // Business hours
-define('BUSINESS_OPEN_TIME', '10:00');
-define('BUSINESS_CLOSE_TIME', '22:00');
-define('BUSINESS_BREAK_START', '15:00');
-define('BUSINESS_BREAK_END', '16:00');
+define('BUSINESS_OPEN_TIME', '11:00 AM'); // Restaurant opening time
+define('BUSINESS_CLOSE_TIME', '11:00 PM'); // Restaurant closing time
+define('BUSINESS_BREAK_START', '02:00 PM'); // Break start time
+define('BUSINESS_BREAK_END', '02:30 PM'); // Break end time
 
-// Delivery zones (approximate distances from center)
-define('ZONE_CENTER', 0); // 0-3km
-define('ZONE_NEAR', 3); // 3-6km
-define('ZONE_FAR', 6); // 6-10km
-define('ZONE_VERY_FAR', 10); // 10km+
-
-// Commission rates (percentage)
-define('COMMISSION_DELIVERY', 15);
-define('COMMISSION_RESTAURANT', 5);
-define('COMMISSION_PLATFORM', 10);
-
-// Tax rates (percentage)
-define('TAX_CGST', 2.5);
-define('TAX_SGST', 2.5);
-define('TAX_SERVICE', 5);
-define('TAX_TOTAL', 10);
+// Restaurant Information
+define('RESTAURANT_NAME', 'Tando On'); // Restaurant name
+define('RESTAURANT_PHONE', '+91 98765 43210'); // Restaurant phone
+define('RESTAURANT_EMAIL', 'info@tandoon.com'); // Restaurant email
+define('RESTAURANT_ADDRESS', '123 Food Street, City, State - 123456'); // Restaurant address

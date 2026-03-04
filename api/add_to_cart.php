@@ -1,13 +1,15 @@
 <?php
 header('Content-Type: application/json');
 
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../classes/Database.php';
-require_once __DIR__ . '/../classes/Security.php';
-require_once __DIR__ . '/../classes/Auth.php';
-require_once __DIR__ . '/../classes/Cart.php';
+require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../config/Database.php';
+require_once __DIR__ . '/../config/Security.php';
+require_once __DIR__ . '/../core/Auth.php';
+require_once __DIR__ . '/../config/Cart.php';
+require_once __DIR__ . '/../core/Helpers.php';
 
-session_start();
+// Initialize session using Session class to ensure proper session name
+Session::init();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -22,9 +24,7 @@ if (!$input && $_POST) {
     $input = $_POST;
 }
 
-// Debug: log the input for troubleshooting
-error_log("Add to cart input: " . print_r($input, true));
-error_log("Session data: " . print_r($_SESSION, true));
+
 
 if (!$input || !isset($input['item_id'])) {
     http_response_code(400);
@@ -34,18 +34,31 @@ if (!$input || !isset($input['item_id'])) {
 
 $auth = new Auth();
 
+// Check if user is logged in - require authentication to add to cart
 if (!$auth->isLoggedIn()) {
     http_response_code(401);
-    echo json_encode(['success' => false, 'message' => 'Please login to add items to cart']);
+    echo json_encode([
+        'success' => false, 
+        'message' => 'Please login to add items to cart',
+        'require_login' => true
+    ]);
     exit;
 }
 
 $user = $auth->getCurrentUser();
 if (!$user || !isset($user['id'])) {
     http_response_code(401);
-    echo json_encode(['success' => false, 'message' => 'Invalid user session']);
+    echo json_encode([
+        'success' => false, 
+        'message' => 'Please login to add items to cart',
+        'require_login' => true
+    ]);
     exit;
 }
+
+$userId = $user['id'];
+$isGuest = false;
+
 $cart = new Cart();
 
 $itemId = $input['item_id'] ?? 0;
@@ -58,14 +71,9 @@ $quantity = Security::sanitizeInput($quantity);
 if ($quantity < 1) $quantity = 1;
 if ($quantity > 99) $quantity = 99;
 
-$result = $cart->addToCart($user['id'], $itemId, $quantity, $customizations);
+$result = $cart->addToCart($userId, $itemId, $quantity, $customizations, $isGuest);
 
-// Log result for debugging
-if ($result['success']) {
-    error_log("Add to cart successful: Item ID $itemId, User ID {$user['id']}, Qty $quantity");
-} else {
-    error_log("Add to cart failed: " . $result['message']);
-}
+
 
 echo json_encode($result);
 ?>

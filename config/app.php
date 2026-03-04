@@ -20,10 +20,11 @@ define('APP_DEBUG', IS_DEVELOPMENT);
 define('APP_URL', IS_DEVELOPMENT ? 'http://' . $host : 'https://' . $host);
 define('APP_PATH', dirname(__DIR__));
 define('BASE_PATH', APP_PATH);
+// BASE_URL is defined in constants.php - removed duplicate
 
 // Database configuration
 define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-define('DB_NAME', getenv('DB_NAME') ?: 'test_restaurantsix_menu');
+define('DB_NAME', getenv('DB_NAME') ?: 'restaurantsix_menu');
 define('DB_USER', getenv('DB_USER') ?: 'root');
 define('DB_PASS', getenv('DB_PASS') ?: '');
 define('DB_CHARSET', 'utf8mb4');
@@ -42,7 +43,7 @@ define('SESSION_PATH', '/');
 define('SESSION_DOMAIN', IS_DEVELOPMENT ? '' : $host);
 define('SESSION_SECURE', !IS_DEVELOPMENT);
 define('SESSION_HTTPONLY', true);
-define('SESSION_SAMESITE', 'Strict');
+define('SESSION_SAMESITE', IS_DEVELOPMENT ? 'Lax' : 'Strict');
 
 // File upload settings
 define('UPLOAD_PATH', APP_PATH . '/public/uploads/');
@@ -90,6 +91,8 @@ define('PAYMENT_GATEWAY', getenv('PAYMENT_GATEWAY') ?: 'stripe');
 define('STRIPE_PUBLISHABLE_KEY', getenv('STRIPE_PUBLISHABLE_KEY') ?: '');
 define('STRIPE_SECRET_KEY', getenv('STRIPE_SECRET_KEY') ?: '');
 define('PAYMENT_WEBHOOK_SECRET', getenv('PAYMENT_WEBHOOK_SECRET') ?: '');
+
+
 
 // Delivery configuration
 define('DELIVERY_RADIUS', 15); // km
@@ -142,7 +145,7 @@ if (!headers_sent()) {
 }
 
 // Session configuration
-if (session_status() === PHP_SESSION_NONE) {
+if (!headers_sent() && session_status() === PHP_SESSION_NONE) {
     ini_set('session.cookie_httponly', SESSION_HTTPONLY);
     ini_set('session.cookie_secure', SESSION_SECURE);
     ini_set('session.use_strict_mode', 1);

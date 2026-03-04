@@ -1,0 +1,35 @@
+{
+  "name": "tanone",
+  "version": "1.0.0",
+  "description": "Restaurant ",
+  "main": "index.php",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tailwindcss -i ./public/css/inputt.css -o ./public/css/output.css --minify",
+    "dev": "tailwindcss -i ./public/css/inputt.css -o ./public/css/output.css --watch"
+  },
+  "keywords": [
+    "restaurant",
+    "food"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.4.24",
+    "eslint": "^9.39.2",
+    "postcss": "^8.5.6",
+    "prettier": "^3.8.0",
+    "tailwindcss": "^4.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jummanbd/tan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jummanbd/tan/issues"
+  },
+  "homepage": "https://github.com/Jummanbd/tan#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.0"
+  }
+}
